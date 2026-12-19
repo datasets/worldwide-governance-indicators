@@ -1,0 +1,260 @@
+{
+  "name": "worldwide-governance-indicators",
+  "title": "Worldwide Governance Indicators: Six Governance Scores for 216 Economies, 1996-2025",
+  "description": "The World Bank's six measures of how countries are governed (voice and accountability, political stability, government effectiveness, regulatory quality, rule of law and control of corruption) for 216 economies, 1996 to 2025, as estimates and 0-100 scores. In 2025 the United States scored its lowest since 1996 on all six; Denmark, Finland and Switzerland score highest on control of corruption, South Sudan and Somalia lowest. From the World Bank, updated each year.",
+  "status": "monitored",
+  "version": "2026.12.0",
+  "keywords": [
+    "governance",
+    "Worldwide Governance Indicators",
+    "WGI",
+    "corruption",
+    "rule of law",
+    "democracy",
+    "political stability",
+    "World Bank",
+    "government effectiveness"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "World Bank data, Creative Commons Attribution 4.0. Credit: Kaufmann, Kraay and Mastruzzi / World Bank, Worldwide Governance Indicators.",
+      "path": "https://datacatalog.worldbank.org/public-licenses#cc-by"
+    }
+  ],
+  "sources": [
+    {
+      "title": "World Bank, Worldwide Governance Indicators (WB_WGI), via the Data360 API",
+      "path": "https://data360.worldbank.org/en/dataset/WB_WGI"
+    },
+    {
+      "title": "Worldwide Governance Indicators (project site and documentation)",
+      "path": "https://www.worldbank.org/en/publication/worldwide-governance-indicators"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "monthly",
+    "workflow": ".github/workflows/update.yml",
+    "maxLagDays": 400,
+    "gate": {
+      "resources": {
+        "wgi": {
+          "minRows": 30000
+        }
+      }
+    }
+  },
+  "resources": [
+    {
+      "name": "latest",
+      "path": "data/latest.csv",
+      "title": "Each economy's six scores in the latest year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code"
+        ],
+        "fields": [
+          {
+            "name": "economy",
+            "type": "string",
+            "description": "Economy."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code (World Bank)."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Latest year."
+          },
+          {
+            "name": "voice_and_accountability_score",
+            "type": "number",
+            "description": "Voice and accountability, 0-100 score (higher is better governed)."
+          },
+          {
+            "name": "political_stability_score",
+            "type": "number",
+            "description": "Political stability, 0-100 score (higher is better governed)."
+          },
+          {
+            "name": "government_effectiveness_score",
+            "type": "number",
+            "description": "Government effectiveness, 0-100 score (higher is better governed)."
+          },
+          {
+            "name": "regulatory_quality_score",
+            "type": "number",
+            "description": "Regulatory quality, 0-100 score (higher is better governed)."
+          },
+          {
+            "name": "rule_of_law_score",
+            "type": "number",
+            "description": "Rule of law, 0-100 score (higher is better governed)."
+          },
+          {
+            "name": "control_of_corruption_score",
+            "type": "number",
+            "description": "Control of corruption, 0-100 score (higher is better governed)."
+          }
+        ]
+      }
+    },
+    {
+      "name": "wgi",
+      "path": "data/wgi.csv",
+      "title": "Governance estimates and scores, one row per economy, year and indicator",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "code",
+          "year",
+          "indicator"
+        ],
+        "fields": [
+          {
+            "name": "economy",
+            "type": "string",
+            "description": "Economy."
+          },
+          {
+            "name": "code",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code (World Bank)."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Year (annual from 2002; 1996, 1998 and 2000 before that)."
+          },
+          {
+            "name": "indicator",
+            "type": "string",
+            "description": "One of the six WGI dimensions.",
+            "constraints": {
+              "enum": [
+                "voice_and_accountability",
+                "political_stability",
+                "government_effectiveness",
+                "regulatory_quality",
+                "rule_of_law",
+                "control_of_corruption"
+              ]
+            }
+          },
+          {
+            "name": "estimate",
+            "type": "number",
+            "description": "Governance estimate, in units of a standard normal distribution (roughly -2.5 to 2.5; higher is better)."
+          },
+          {
+            "name": "score",
+            "type": "number",
+            "description": "Governance score on a 0-100 scale (higher is better), as published by the World Bank."
+          },
+          {
+            "name": "sources",
+            "type": "integer",
+            "description": "Number of data sources behind the estimate."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "us-scores",
+      "title": "In 2025 the United States scored its lowest since 1996 on all six governance measures",
+      "description": "United States, Worldwide Governance Indicators, 0-100 scores (higher is better), 1996-2025.",
+      "resources": [
+        "wgi"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 340,
+        "transform": [
+          {
+            "filter": "datum.code == 'USA'"
+          },
+          {
+            "calculate": "isDate(datum.year) ? year(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.score)",
+            "as": "s"
+          },
+          {
+            "calculate": "{\"voice_and_accountability\": \"Voice and accountability\", \"political_stability\": \"Political stability\", \"government_effectiveness\": \"Government effectiveness\", \"regulatory_quality\": \"Regulatory quality\", \"rule_of_law\": \"Rule of law\", \"control_of_corruption\": \"Control of corruption\"}[datum.indicator]",
+            "as": "Measure"
+          }
+        ],
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2,
+          "point": true
+        },
+        "encoding": {
+          "x": {
+            "field": "yr",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                1996,
+                2025
+              ]
+            },
+            "axis": {
+              "title": null,
+              "format": "d",
+              "tickCount": 8
+            }
+          },
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                50,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Score (0-100)"
+            }
+          },
+          "color": {
+            "field": "Measure",
+            "type": "nominal",
+            "title": null
+          },
+          "tooltip": [
+            {
+              "field": "Measure",
+              "type": "nominal"
+            },
+            {
+              "field": "yr",
+              "type": "quantitative",
+              "format": "d",
+              "title": "Year"
+            },
+            {
+              "field": "s",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "Score"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
