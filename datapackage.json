@@ -1,7 +1,7 @@
 {
   "name": "worldwide-governance-indicators",
   "title": "Worldwide Governance Indicators: Six Governance Scores for 216 Economies, 1996-2025",
-  "description": "The World Bank's six measures of how countries are governed (voice and accountability, political stability, government effectiveness, regulatory quality, rule of law and control of corruption) for 216 economies, 1996 to 2025, as estimates and 0-100 scores. In 2025 the United States scored its lowest since 1996 on all six; Denmark, Finland and Switzerland score highest on control of corruption, South Sudan and Somalia lowest. From the World Bank, updated each year.",
+  "description": "In 2025 the United States scored its lowest since 1996 on all six of the World Bank's governance measures; Denmark, Finland and Switzerland score highest on control of corruption, South Sudan and Somalia lowest. Voice and accountability, political stability, government effectiveness, regulatory quality, rule of law and control of corruption for 216 economies, 1996 to 2025, as estimates and 0-100 scores, from the World Bank. Updated each year.",
   "status": "monitored",
   "version": "2026.12.0",
   "keywords": [
@@ -213,8 +213,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 2,
-          "point": true
+          "strokeWidth": 2
         },
         "encoding": {
           "x": {
