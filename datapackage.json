@@ -75,32 +75,32 @@
           {
             "name": "voice_and_accountability_score",
             "type": "number",
-            "description": "Voice and accountability, 0-100 score (higher is better governed)."
+            "description": "Voice and accountability, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           },
           {
             "name": "political_stability_score",
             "type": "number",
-            "description": "Political stability, 0-100 score (higher is better governed)."
+            "description": "Political stability, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           },
           {
             "name": "government_effectiveness_score",
             "type": "number",
-            "description": "Government effectiveness, 0-100 score (higher is better governed)."
+            "description": "Government effectiveness, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           },
           {
             "name": "regulatory_quality_score",
             "type": "number",
-            "description": "Regulatory quality, 0-100 score (higher is better governed)."
+            "description": "Regulatory quality, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           },
           {
             "name": "rule_of_law_score",
             "type": "number",
-            "description": "Rule of law, 0-100 score (higher is better governed)."
+            "description": "Rule of law, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           },
           {
             "name": "control_of_corruption_score",
             "type": "number",
-            "description": "Control of corruption, 0-100 score (higher is better governed)."
+            "description": "Control of corruption, score on the absolute 0-100 scale (higher is better governed; not a percentile rank)."
           }
         ]
       }
@@ -151,12 +151,27 @@
           {
             "name": "estimate",
             "type": "number",
-            "description": "Governance estimate, in units of a standard normal distribution (roughly -2.5 to 2.5; higher is better)."
+            "description": "Governance estimate, in units of a standard normal distribution re-centred each year (mean 0, roughly -2.5 to 2.5; higher is better); compare countries within a year."
+          },
+          {
+            "name": "standard_error",
+            "type": "number",
+            "description": "Standard error of the estimate."
           },
           {
             "name": "score",
             "type": "number",
-            "description": "Governance score on a 0-100 scale (higher is better), as published by the World Bank."
+            "description": "Governance score on the World Bank's absolute 0-100 scale, anchored to fixed reference points so that it is comparable over time (higher is better). Not a percentile rank."
+          },
+          {
+            "name": "score_lower",
+            "type": "number",
+            "description": "Lower bound of the score's 90% confidence interval."
+          },
+          {
+            "name": "score_upper",
+            "type": "number",
+            "description": "Upper bound of the score's 90% confidence interval."
           },
           {
             "name": "sources",

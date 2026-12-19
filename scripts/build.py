@@ -2,7 +2,7 @@
 
 Six indicators (voice and accountability, political stability and absence of violence/terrorism,
 government effectiveness, regulatory quality, rule of law, control of corruption), each with the
-estimate (about -2.5 to 2.5), the 0-100 score and the number of sources, for every economy and year.
+estimate (about -2.5 to 2.5) and its standard error, the 0-100 score and its 90% bounds, and the number of sources, for every economy and year.
 Writes data/wgi.csv (one row per economy, year and indicator) and data/latest.csv (latest year, wide).
 
 Standard library only. Run: python3 scripts/build.py
@@ -20,7 +20,7 @@ UA = "datahub-commons-refresh/1.0 (+https://github.com/datasets; hello@datahub.i
 API = "https://data360api.worldbank.org/data360/data?"
 INDICATORS = {"GOV_WGI_VA": "voice_and_accountability", "GOV_WGI_PV": "political_stability", "GOV_WGI_GE": "government_effectiveness",
               "GOV_WGI_RQ": "regulatory_quality", "GOV_WGI_RL": "rule_of_law", "GOV_WGI_CC": "control_of_corruption"}
-BREAKDOWNS = {"WGI_EST": "estimate", "WGI_SC": "score", "WGI_SR": "sources"}
+BREAKDOWNS = {"WGI_EST": "estimate", "WGI_SE": "standard_error", "WGI_SC": "score", "WGI_SC_LB": "score_lower", "WGI_SC_UB": "score_upper", "WGI_SR": "sources"}
 
 
 def get(params, tries=4):
@@ -66,12 +66,14 @@ def main():
         sys.exit(f"only {len(keys)} economy-year-indicator rows")
     out = []
     for a, y, i in keys:
-        e, s, n = vals.get((a, y, i, "WGI_EST")), vals.get((a, y, i, "WGI_SC")), vals.get((a, y, i, "WGI_SR"))
-        out.append([names.get(a, a), a, y, INDICATORS[i], "" if e is None else f"{e:.2f}", "" if s is None else f"{s:.1f}", "" if n is None else int(n)])
+        v = {bd: vals.get((a, y, i, bd)) for bd in BREAKDOWNS}
+        f2 = lambda x, nd: "" if x is None else f"{x:.{nd}f}"
+        out.append([names.get(a, a), a, y, INDICATORS[i], f2(v["WGI_EST"], 2), f2(v["WGI_SE"], 2), f2(v["WGI_SC"], 1),
+                    f2(v["WGI_SC_LB"], 1), f2(v["WGI_SC_UB"], 1), "" if v["WGI_SR"] is None else int(v["WGI_SR"])])
     out.sort(key=lambda r: (r[0], r[2], list(INDICATORS.values()).index(r[3])))
     with open(ROOT / "data" / "wgi.csv", "w", newline="") as f:
         w = csv.writer(f, lineterminator="\n")
-        w.writerow(["economy", "code", "year", "indicator", "estimate", "score", "sources"])
+        w.writerow(["economy", "code", "year", "indicator", "estimate", "standard_error", "score", "score_lower", "score_upper", "sources"])
         w.writerows(out)
     last = max(y for _, y, _ in keys)
     with open(ROOT / "data" / "latest.csv", "w", newline="") as f:
